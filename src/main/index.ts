@@ -2,7 +2,7 @@ import { app, shell, BrowserWindow, ipcMain } from 'electron'
 import { join } from 'path'
 import { fileURLToPath } from 'url'
 import { registerIpcHandlers } from './ipc/register'
-import { setupUpdater } from './updater'
+import { setupUpdater, startAutoUpdateChecks } from './updater'
 
 const dirname = fileURLToPath(new URL('.', import.meta.url))
 
@@ -50,6 +50,7 @@ void app.whenReady().then(() => {
   registerIpcHandlers(ipcMain)
   setupUpdater(() => mainWindow)
   createWindow()
+  startAutoUpdateChecks()
 
   app.on('activate', () => {
     if (BrowserWindow.getAllWindows().length === 0) createWindow()

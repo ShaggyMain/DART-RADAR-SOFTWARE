@@ -8,7 +8,7 @@ import { useSettings } from '@renderer/state/settings'
 function updateLine(status: UpdateStatus): string {
   switch (status.phase) {
     case 'idle':
-      return 'Press "Check for updates" to look for a newer version.'
+      return 'Press "Check for updates" to look for a newer version now.'
     case 'unsupported':
       return status.reason
     case 'checking':
@@ -44,6 +44,8 @@ export function SettingsPage(): React.JSX.Element {
   useEffect(() => {
     void bridge?.getAppInfo().then((info) => setVersion(info.version))
     const unsubscribe = bridge?.onUpdateStatus(setUpdateStatus)
+    // Pick up the result of a background check that ran before this page opened.
+    void bridge?.getUpdateStatus().then((s) => setUpdateStatus((cur) => (cur.phase === 'idle' ? s : cur)))
     return unsubscribe
   }, [bridge])
 
@@ -188,8 +190,8 @@ export function SettingsPage(): React.JSX.Element {
         <div className="info">
           <div className="label">Updates{version ? ` · v${version}` : ''}</div>
           <div className="hint">
-            Check for a newer version. A found update downloads automatically; then restart to
-            install — no need to run a fresh installer by hand.
+            A found update downloads in the background and installs when you close the app (or
+            right away with "Restart &amp; install") — no need to run a fresh installer by hand.
           </div>
         </div>
         <div style={{ display: 'flex', gap: 8 }}>
@@ -209,6 +211,31 @@ export function SettingsPage(): React.JSX.Element {
         </div>
       </div>
       <p style={{ color: 'var(--text-dim)', fontSize: '0.85rem' }}>{updateLine(updateStatus)}</p>
+      <div className="settings-row">
+        <div className="info">
+          <div className="label">Check for updates automatically</div>
+          <div className="hint">
+            Look for a new version quietly at startup and every few hours. Nothing installs
+            mid-session — updates apply when you close the app.
+          </div>
+        </div>
+        <div className="seg">
+          <button
+            type="button"
+            className={settings.autoCheckUpdates ? 'active' : ''}
+            onClick={() => void update({ autoCheckUpdates: true })}
+          >
+            On
+          </button>
+          <button
+            type="button"
+            className={!settings.autoCheckUpdates ? 'active' : ''}
+            onClick={() => void update({ autoCheckUpdates: false })}
+          >
+            Off
+          </button>
+        </div>
+      </div>
       <p className="disclaimer">
         VectorMind is an independent practice tool, not affiliated with EUROCONTROL (FEAST),
         PANSA/PAŻP, SkyTest, or any test vendor. Practice scores are for training feedback only.

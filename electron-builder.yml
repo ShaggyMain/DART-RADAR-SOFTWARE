@@ -31,8 +31,18 @@ win:
         - x64
   icon: build/icon.png
 
+# One-click, per-user install: no wizard pages, no admin (UAC) prompt, installs
+# to %LOCALAPPDATA%\Programs and launches the app when done. Per-user also lets
+# in-app updates install silently without elevation.
 nsis:
-  oneClick: false
-  allowToChangeInstallationDirectory: true
-  createDesktopShortcut: true
+  oneClick: true
+  perMachine: false
+  runAfterFinish: true
+  createDesktopShortcut: always
+  createStartMenuShortcut: true
   shortcutName: VectorMind
+  # Explicit, space-free file name: identical locally and on GitHub, so the
+  # workflow can find it to attach the version-less download copy.
+  artifactName: ${productName}-Setup-${version}.${ext}
+  # Keep practice history (settings + results DB) across uninstall/reinstall.
+  deleteAppDataOnUninstall: false

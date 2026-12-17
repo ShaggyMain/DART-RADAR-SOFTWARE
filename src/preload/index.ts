@@ -15,6 +15,7 @@ const api: VectorMindApi = {
   importData: () => ipcRenderer.invoke(IPC.dataImport),
   checkForUpdates: () => ipcRenderer.invoke(IPC.updateCheck),
   installUpdate: () => ipcRenderer.invoke(IPC.updateInstall),
+  getUpdateStatus: () => ipcRenderer.invoke(IPC.updateStatus),
   onUpdateStatus: (cb: (status: UpdateStatus) => void) => {
     const listener = (_e: IpcRendererEvent, status: UpdateStatus): void => cb(status)
     ipcRenderer.on(IPC.updateEvent, listener)
