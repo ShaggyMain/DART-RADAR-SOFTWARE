@@ -44,8 +44,9 @@ jobs:
       # The release is created as a DRAFT: drafts are excluded from
       # releases/latest and releases.atom, so an in-progress build can never
       # become "latest" without latest.yml. The final step publishes it.
-      - name: Prepare a single clean release (manual runs)
-        if: github.event_name == 'workflow_dispatch'
+      # Runs for tag pushes too: without a pre-created release, electron-builder's
+      # parallel uploads can race and split the assets across two releases.
+      - name: Prepare a single clean release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         shell: pwsh
@@ -53,6 +54,10 @@ jobs:
           $repo = "${{ github.repository }}"
           $v = node -p "require('./package.json').version"
           $tag = "v$v"
+          if ("${{ github.ref_type }}" -eq "tag" -and "${{ github.ref_name }}" -ne $tag) {
+            Write-Error "Pushed tag ${{ github.ref_name }} does not match package.json version $v (expected $tag)."
+            exit 1
+          }
           $ids = gh api "repos/$repo/releases" --paginate --jq ".[] | select(.tag_name==`"$tag`") | .id"
           foreach ($id in ($ids -split "`n")) {
             $id = $id.Trim()
@@ -69,6 +74,19 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: npx electron-vite build && npx electron-builder --win nsis --publish always
+
+      # A copy with a fixed name, so one permanent link always downloads the
+      # newest installer:
+      #   https://github.com/ShaggyMain/DART-RADAR-SOFTWARE/releases/latest/download/VectorMind-Setup.exe
+      # The updater keeps using the versioned file named in latest.yml.
+      - name: Attach version-less installer copy
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: pwsh
+        run: |
+          $v = node -p "require('./package.json').version"
+          Copy-Item "dist/VectorMind-Setup-$v.exe" "dist/VectorMind-Setup.exe"
+          gh release upload "v$v" "dist/VectorMind-Setup.exe" --clobber
 
       # Only now, with the installer, blockmap and latest.yml all attached, does
       # the release become visible to the in-app updater.

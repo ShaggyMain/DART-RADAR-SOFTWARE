@@ -25,11 +25,15 @@ process): attention, memory, spatial orientation, planning and multitasking.
 
 ## Install (users)
 
-Download the latest **`VectorMind Setup <version>.exe`** from
-[Releases](https://github.com/ShaggyMain/DART-RADAR-SOFTWARE/releases) and run it.
-Windows SmartScreen may warn because the app is unsigned — click
-*More info → Run anyway*. Once installed, new versions arrive via
-**Settings → Check for updates**; no reinstalling by hand.
+1. **[Download VectorMind-Setup.exe](https://github.com/ShaggyMain/DART-RADAR-SOFTWARE/releases/latest/download/VectorMind-Setup.exe)**
+   (always the newest version).
+2. Run it. If Windows SmartScreen warns (the app is unsigned), click
+   *More info → Run anyway*.
+
+That's it: the installer needs no admin rights and no clicks — it installs for
+the current user, adds desktop and Start-menu shortcuts and starts the app. New
+versions arrive via **Settings → Check for updates**; no reinstalling by hand.
+Uninstalling keeps your practice history, so a reinstall picks up where you left off.
 
 ## Development
 
@@ -42,8 +46,8 @@ npm run build      # production build into out/
 npm run dist       # Windows NSIS installer into dist/ (run on Windows)
 ```
 
-**Packaging:** `npm run dist` produces `dist/VectorMind Setup <version>.exe`
-(NSIS, x64, custom icon, desktop shortcut, choosable install directory). Run it
+**Packaging:** `npm run dist` produces `dist/VectorMind-Setup-<version>.exe`
+(NSIS one-click, per-user, x64, custom icon, desktop + Start-menu shortcuts). Run it
 on Windows — no extra tooling needed. Cross-building from Linux additionally
 requires `wine` + `wine32`, and in restricted networks the mirror variables:
 `ELECTRON_MIRROR=https://registry.npmmirror.com/-/binary/electron/`
