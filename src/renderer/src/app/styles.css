@@ -77,6 +77,12 @@ body {
   flex: 1;
 }
 
+.sidebar .update-ready {
+  margin: 0 6px 10px;
+  font-size: 0.8rem;
+  white-space: normal;
+}
+
 .sidebar .version {
   color: var(--text-dim);
   font-size: 0.75rem;

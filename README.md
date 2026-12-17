@@ -32,7 +32,9 @@ process): attention, memory, spatial orientation, planning and multitasking.
 
 That's it: the installer needs no admin rights and no clicks — it installs for
 the current user, adds desktop and Start-menu shortcuts and starts the app. New
-versions arrive via **Settings → Check for updates**; no reinstalling by hand.
+versions are found automatically in the background (at startup and every few
+hours; switch off under **Settings → Updates**) and install when you close the
+app, or right away via **Restart** in the sidebar — no reinstalling by hand.
 Uninstalling keeps your practice history, so a reinstall picks up where you left off.
 
 ## Development
@@ -55,7 +57,7 @@ requires `wine` + `wine32`, and in restricted networks the mirror variables:
 
 ## Releasing & in-app updates
 
-The installed app has **Settings → Check for updates**, backed by
+The installed app checks for updates automatically (and via **Settings → Check for updates**), backed by
 `electron-updater` reading this repo's GitHub Releases. To ship a new version so
 installed apps can auto-update:
 

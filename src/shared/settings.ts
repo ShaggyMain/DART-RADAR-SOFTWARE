@@ -30,13 +30,16 @@ export interface AppSettings {
   audioEnabled: boolean
   /** Aircraft-motion acceleration for radar simulations. */
   simSpeed: SimSpeed
+  /** Look for updates in the background at startup (and every few hours). */
+  autoCheckUpdates: boolean
 }
 
 export const DEFAULT_SETTINGS: AppSettings = {
   timingPreset: 'realistic',
   defaultDifficulty: 2,
   audioEnabled: true,
-  simSpeed: 8
+  simSpeed: 8,
+  autoCheckUpdates: true
 }
 
 /** Keep only known keys with valid values — IPC patches are untrusted. */
@@ -58,6 +61,9 @@ export function sanitizeSettingsPatch(patch: unknown): Partial<AppSettings> {
   }
   if (typeof p.simSpeed === 'number' && (SIM_SPEEDS as readonly number[]).includes(p.simSpeed)) {
     out.simSpeed = p.simSpeed as SimSpeed
+  }
+  if (typeof p.autoCheckUpdates === 'boolean') {
+    out.autoCheckUpdates = p.autoCheckUpdates
   }
   return out
 }

@@ -21,6 +21,7 @@ export const IPC = {
   dataImport: 'data:import',
   updateCheck: 'update:check',
   updateInstall: 'update:install',
+  updateStatus: 'update:status',
   updateEvent: 'update:event'
 } as const
 
@@ -62,6 +63,8 @@ export interface VectorMindApi {
   importData(): Promise<ImportResult>
   /** Trigger an update check. Progress arrives via onUpdateStatus. */
   checkForUpdates(): Promise<void>
+  /** The latest update status (e.g. from the background check at startup). */
+  getUpdateStatus(): Promise<UpdateStatus>
   /** Quit and install a downloaded update. */
   installUpdate(): Promise<void>
   /** Subscribe to update status changes; returns an unsubscribe function. */

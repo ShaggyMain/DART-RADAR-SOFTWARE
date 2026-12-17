@@ -14,7 +14,7 @@ import {
 } from '../storage/db'
 import { exportData, importData, validateBundle } from '../storage/transfer'
 import { BrowserWindow } from 'electron'
-import { checkForUpdates, installUpdate } from '../updater'
+import { checkForUpdates, getUpdateStatus, installUpdate } from '../updater'
 
 let db: DatabaseSync | null = null
 
@@ -45,6 +45,7 @@ export function registerIpcHandlers(ipcMain: IpcMain): void {
     checkForUpdates(() => BrowserWindow.getAllWindows()[0] ?? null)
   )
   ipcMain.handle(IPC.updateInstall, () => installUpdate())
+  ipcMain.handle(IPC.updateStatus, () => getUpdateStatus())
 
   ipcMain.handle(IPC.dataExport, async (): Promise<ExportResult> => {
     const stamp = new Date().toISOString().slice(0, 10)
